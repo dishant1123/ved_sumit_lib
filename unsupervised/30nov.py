@@ -8,7 +8,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import NearestNeighbors
 from sklearn.cluster import KMeans
 from sklearn.datasets import make_moons
-
+from  sklearn.neighbors import NearestNeighbors
 
 # 2. Load Dataset
 # 3. Select Features
@@ -34,9 +34,22 @@ X=df[['Annual Income (k$)','Spending Score (1-100)']]
 scaler=StandardScaler()
 X=scaler.fit_transform(X)
 
+#k distance  graph : 
+"""neighbors = NearestNeighbors(n_neighbors=5)
+neighbors_fit = neighbors.fit(X) 
+
+distances, indices = neighbors_fit.kneighbors(X)  
+
+distances =np.sort(distances, axis=0)
+plt.figure(figsize=(10,5))
+plt.plot(distances[0 :,4])
+plt.show()
+
+"""
+
 # apply dbscan  : 
 
-model=DBSCAN(eps=0.3,
+model=DBSCAN(eps=0.4,
              min_samples=5)
 
 labels = model.fit_predict(X)
