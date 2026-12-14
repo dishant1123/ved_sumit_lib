@@ -24,14 +24,31 @@ scaler=StandardScaler()
 X=scaler.fit_transform(X)
 
 # PCA : 
-pca=PCA(n_components=2)
+"""pca=PCA(n_components=2)
 X_pca=pca.fit_transform(X)
 print(X_pca[:5])
 
 print(pca.explained_variance_ratio_)
 print(pca.explained_variance_ratio_.sum()) 
 
-# k-means clustering  :
+cum = np.cumsum(pca.explained_variance_ratio_)
+k = range(1, len(cum) + 1)
+plt.plot(k, cum, marker='o')
+plt.axhline(0.90, color='red', linestyle='--', label='90% Variance')
+plt.xlabel('Number of PCA Components')
+plt.ylabel('Cumulative Explained Variance')
+plt.title('PCA Component Selection')
+plt.xticks(k)
+plt.legend() 
+plt.grid() 
+plt.show()
+"""
 
+# pca :
+pca =PCA(n_components=2)
+X_pca=pca.fit_transform(X)
 
-# before  vs  after pca  
+pca_df =pd.DataFrame(data=X_pca,columns=['PC1','PC2'])
+print(pca_df.head())
+
+# before  vs  after  
