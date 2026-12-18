@@ -213,5 +213,11 @@ print(df.head())
 2. wine data  ------> DBSCAN +PCA   /
 
 """
+#
 
-
+sil_score = silhouette_score(pca_df, model.labels_) 
+devis_score = davies_bouldin_score(pca_df, model.labels_) 
+cal_score = calinski_harabasz_score(pca_df, model.labels_)
+print("Silhouette Score: ", sil_score)  # high better 
+print("Davies Bouldin Score: ", devis_score)  # low  better
+print("Calinski Harabasz Score: ", cal_score) # high better
